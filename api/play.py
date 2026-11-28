@@ -1,16 +1,11 @@
 import json
 import random
 
-# Game rules
 MOVES = {"snake", "water", "gun"}
-BEATS = {
-    "snake": "water",
-    "water": "gun",
-    "gun": "snake",
-}
+BEATS = {"snake": "water", "water": "gun", "gun": "snake"}
 LABELS = {"snake": "Snake", "water": "Water", "gun": "Gun"}
 
-# In-memory scores (reset on each invocation in serverless)
+
 def determine_result(player_choice, computer_choice):
     if player_choice == computer_choice:
         return "draw"
@@ -27,25 +22,42 @@ def make_explanation(result, player_choice, computer_choice):
     return f"{LABELS[computer_choice]} beats {LABELS[player_choice]}. Computer wins!"
 
 
+def json_response(data, status=200):
+    body = json.dumps(data)
+    return {
+        "statusCode": status,
+        "headers": {
+            "Content-Type": "application/json",
+            "Cache-Control": "no-store"
+        },
+        "body": body,
+        "isBase64Encoded": False
+    }
+
+
 def handler(event, context=None):
+    http_method = event.get("httpMethod", event.get("method", "GET"))
+    
+    if http_method == "GET":
+        return json_response({
+            "ok": True,
+            "service": "snake-water-gun-api",
+            "message": "Python game engine is online."
+        })
+    
+    if http_method != "POST":
+        return json_response({"error": "Method not allowed"}, 405)
+
     try:
         body = json.loads(event.get("body", "{}"))
-    except (json.JSONDecodeError, AttributeError):
-        return {
-            "statusCode": 400,
-            "headers": {"Content-Type": "application/json"},
-            "body": json.dumps({"error": "Invalid JSON"})
-        }
+    except (json.JSONDecodeError, TypeError):
+        return json_response({"error": "Invalid JSON"}, 400)
 
     player_choice = body.get("choice")
     incoming_scores = body.get("scores", {})
     
     if player_choice not in MOVES:
-        return {
-            "statusCode": 400,
-            "headers": {"Content-Type": "application/json"},
-            "body": json.dumps({"error": "Invalid move. Choose: snake, water, or gun."})
-        }
+        return json_response({"error": "Invalid move. Choose: snake, water, or gun."}, 400)
 
     scores = {
         "player": int(incoming_scores.get("player", 0)) or 0,
@@ -68,19 +80,15 @@ def handler(event, context=None):
 
     round_number = sum(scores.values())
 
-    return {
-        "statusCode": 200,
-        "headers": {"Content-Type": "application/json"},
-        "body": json.dumps({
-            "player_choice": player_choice,
-            "computer_choice": computer_choice,
-            "result": result,
-            "message": message,
-            "explanation": make_explanation(result, player_choice, computer_choice),
-            "scores": scores,
-            "round": round_number,
-        }),
-    }
+    return json_response({
+        "player_choice": player_choice,
+        "computer_choice": computer_choice,
+        "result": result,
+        "message": message,
+        "explanation": make_explanation(result, player_choice, computer_choice),
+        "scores": scores,
+        "round": round_number,
+    })
 
 
 def app(event, context=None):
