@@ -1,0 +1,137 @@
+---
+<div align="center">
+  <strong>🐍 💧 🔫 ✨</strong>
+  <h1 align="center">Snake • Water • Gun</h1>
+
+  <p align="center">
+
+    A cozy take on the classic hand game 🌸
+
+    Built with Python backend and a sprinkle of JavaScript magic ✨
+
+  </p>
+
+  <p align="center">
+    <a href="#-features">✨ Features</a>
+      ·  
+    <a href="#-how-to-play">🎮 How to Play</a>
+      ·  
+    <a href="#-deploy-to-vercel">🚀 Deploy</a>
+  </p>
+
+  <br>
+
+</div>
+
+---
+
+<p align="center">
+
+  <em>python pixels, cozy coding &amp; friendly games 💖</em>
+
+</p>
+
+## 🌷 A little introduction
+
+This is a fun little twist on the classic hand game I grew up playing! 🌸 Snake Water Gun is a game of luck, strategy, and a little bit of Python magic — where you battle against the computer in a match of speed and intuition.
+
+Built during a cozy evening of coding, this project brings together a responsive frontend with a Python-powered backend. Every move you make is processed by Python, which picks its own move and decides the winner. It's simple, it's fun, and most importantly — it works! 🎉
+
+## 💌 Take a peek around
+
+| ୨୧                    | What you'll find                                                                        |
+
+| :-------------------- | :-------------------------------------------------------------------------------------- |
+
+| 🐍 **The Snake**      | A graceful creature that drinks water 🌿                                                |
+
+| 💧 **The Water**      | The snake's favorite drink — it drinks and wins! 🌊                                    |
+
+| 🔫 **The Gun**        | Shoots snake down — the gun wins, but fears water! 💀                              |
+
+## 🎀 How this game works
+
+### The Rules (in a nutshell):
+- 🐍 Snake drinks 💧 Water → **Snake wins!**
+- 💧 Water rusts 🔫 Gun → **Water wins!**
+- 🔫 Gun shoots 🐍 Snake → **Gun wins!**
+- Same move = draw! 🤝
+
+### The architecture:
+- **Frontend**: HTML, CSS, and JavaScript (responsive, cozy design ✨)
+- **Backend**: Python serverless function on Vercel (stateless game engine 🐍)
+- **Game state**: Managed on the browser side (sent to Python with each request)
+
+## 🫧 How to play
+
+1. Make sure you have Python 3.12+ and Node.js installed
+2. Clone this repository
+3. Open your terminal or command prompt
+4. Navigate to the project folder:
+   ```cmd
+   cd SWG
+   ```
+5. Install Vercel CLI:
+   ```cmd
+   npm install -g vercel
+   ```
+6. Run the local dev server:
+   ```cmd
+   vercel dev
+   ```
+7. Open the local URL and start playing!
+
+### Playing the game:
+- Click on one of the three move cards (Snake, Water, or Gun)
+- Wait for Python to pick its move 🐍
+- See who wins and update the scoreboard
+- Keep playing until you're satisfied!
+- Click "Reset scores" to start fresh 🔄
+
+## 🚀 Deploy to Vercel
+
+### Git deployment
+1. Push this project to a GitHub repository
+2. In Vercel, choose **Add New → Project** and import the repository
+3. Keep the project root as the repository root
+4. No build command or output directory needed for this static frontend + Python Function structure
+5. Deploy and start sharing your game! 🎮
+
+### Vercel CLI
+From the project root:
+```cmd
+vercel
+```
+
+For production deployment:
+```cmd
+vercel --prod
+```
+
+## 🧪 The look & feel
+
+This game features:
+- ✨ A cozy, colorful design with soft gradients and rounded corners
+- 🎨 Responsive layout that works on phones and desktops
+- 🐍 Clean Python backend with clear, easy-to-read code
+- 🔄 Instant updates with smooth animations
+- 📊 Real-time scoreboard and round history
+
+## 🔒 License
+
+This project is open source and available under the MIT License. Feel free to use, modify, and share it!
+
+## A little thanks
+
+Thanks for stopping by and checking out this cozy game! This project represents a little bit of Python practice, a lot of cozy coding, and a whole lot of fun. If you enjoyed it, maybe play one more round? 🎀
+
+---
+
+<div align="center">
+<p align="center">
+  <br>
+  <strong>Made with ♡ during a cozy coding session</strong>
+  <br>
+  <sub>Snake 🐍 Water 💧 Gun 🔫</sub>
+</p>
+</div>
