@@ -1,14 +1,12 @@
 {
   "version": 2,
-  "rewrites": [
-    { "source": "/api/play", "destination": "/api/play.py" }
-  ],
-  "headers": [
-    {
-      "source": "/assets/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
-      ]
+  "functions": {
+    "api/play.py": {
+      "runtime": "python3.12"
     }
+  },
+  "routes": [
+    { "src": "/api/play", "dest": "/api/play.py" },
+    { "src": "/(.*)", "dest": "/$1" }
   ]
 }

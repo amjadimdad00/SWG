@@ -1,7 +1,7 @@
 import json
 import random
+from http.server import BaseHTTPRequestHandler
 
-# Game rules
 MOVES = {"snake", "water", "gun"}
 BEATS = {"snake": "water", "water": "gun", "gun": "snake"}
 LABELS = {"snake": "Snake", "water": "Water", "gun": "Gun"}
@@ -23,62 +23,44 @@ def make_explanation(result, player_choice, computer_choice):
     return f"{LABELS[computer_choice]} beats {LABELS[player_choice]}. Computer wins!"
 
 
-def json_response(data, status=200):
-    body = json.dumps(data)
-    return {
-        "statusCode": status,
-        "headers": {
-            "Content-Type": "application/json",
-            "Cache-Control": "no-store",
-            "Access-Control-Allow-Origin": "*"
-        },
-        "body": body,
-        "isBase64Encoded": False
-    }
-
-
-def handler(event, context):
-    http_method = event.get("httpMethod", "")
-    
-    if http_method == "OPTIONS":
-        return {
-            "statusCode": 200,
-            "headers": {
-                "Access-Control-Allow-Origin": "*",
-                "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-                "Access-Control-Allow-Headers": "Content-Type"
-            },
-            "body": "",
-            "isBase64Encoded": False
-        }
-    
-    if http_method == "GET":
-        return json_response({
+class handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.end_headers()
+        response = {
             "ok": True,
             "service": "snake-water-gun-api",
             "message": "Python game engine is online."
-        })
-    
-    if http_method == "POST":
-        body = event.get("body", "{}")
-        if not body:
-            return json_response({"error": "Empty request body"}, 400)
-        
+        }
+        self.wfile.write(json.dumps(response).encode("utf-8"))
+
+    def do_POST(self):
         try:
-            data = json.loads(body)
-        except (json.JSONDecodeError, TypeError):
-            return json_response({"error": "Invalid JSON"}, 400)
+            content_length = int(self.headers.get("Content-Length", 0))
+            if content_length <= 0:
+                self.send_json_error(400, "Empty request body")
+                return
+
+            body = self.rfile.read(content_length)
+            data = json.loads(body.decode("utf-8"))
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            self.send_json_error(400, "Invalid JSON")
+            return
 
         player_choice = data.get("choice")
         incoming_scores = data.get("scores", {})
         
         if player_choice not in MOVES:
-            return json_response({"error": "Invalid move. Choose: snake, water, or gun."}, 400)
+            self.send_json_error(400, "Invalid move. Choose: snake, water, or gun.")
+            return
 
         scores = {
-            "player": int(incoming_scores.get("player", 0)) if incoming_scores.get("player", 0) else 0,
-            "computer": int(incoming_scores.get("computer", 0)) if incoming_scores.get("computer", 0) else 0,
-            "draws": int(incoming_scores.get("draws", 0)) if incoming_scores.get("draws", 0) else 0,
+            "player": int(incoming_scores.get("player", 0)) or 0,
+            "computer": int(incoming_scores.get("computer", 0)) or 0,
+            "draws": int(incoming_scores.get("draws", 0)) or 0,
         }
 
         computer_choice = random.choice(sorted(MOVES))
@@ -96,7 +78,7 @@ def handler(event, context):
 
         round_number = sum(scores.values())
 
-        return json_response({
+        response_data = {
             "player_choice": player_choice,
             "computer_choice": computer_choice,
             "result": result,
@@ -104,11 +86,29 @@ def handler(event, context):
             "explanation": make_explanation(result, player_choice, computer_choice),
             "scores": scores,
             "round": round_number,
-        })
-    
-    return json_response({"error": "Method not allowed"}, 405)
+        }
 
+        self.send_json_response(response_data)
 
-# Vercel entry point
-def app(event, context):
-    return handler(event, context)
+    def send_json_response(self, data, status=200):
+        body = json.dumps(data).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def send_json_error(self, status, message):
+        self.send_json_response({"error": message}, status)
+
+    def do_OPTIONS(self):
+        self.send_response(200)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.end_headers()
+
+    def log_message(self, format, *args):
+        return
