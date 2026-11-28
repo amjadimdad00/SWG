@@ -1,4 +1,10 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true
+  "version": 2,
+  "functions": {
+    "api/play.py": { "runtime": "python3.9" }
+  },
+  "routes": [
+    { "src": "/api/play", "dest": "/api/play.py" },
+    { "src": "/(.*)", "dest": "/$1" }
+  ]
 }

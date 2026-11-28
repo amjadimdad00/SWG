@@ -1,8 +1,3 @@
-__pycache__/
-*.py[cod]
-.venv/
-.env
-.vercel/
-.DS_Store
-
+node_modules
 .vercel
+.env

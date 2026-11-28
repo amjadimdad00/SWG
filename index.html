@@ -3,187 +3,146 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f1e14" />
-  <meta name="description" content="Jungle-themed Snake, Water, Gun game - where nature meets strategy! A classic hand game played against the computer with Snake (🐍), Water (💧), and Gun (🔫)." />
-  <meta name="keywords" content="snake water gun game, jungle game, python game, snake water gun, jungle battle, hand game, classic game, multiplayer game, strategy game" />
-  <meta name="author" content="Jungle Battle Team" />
-  <meta name="robots" content="index, follow" />
-  <meta property="og:title" content="Jungle Battle: Snake • Water • Gun" />
-  <meta property="og:description" content="Play the classic jungle battle game! Choose your element and defeat the computer in this ancient game of survival." />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="/assets/preview.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Jungle Battle: Snake • Water • Gun" />
-  <meta name="twitter:description" content="Play the classic jungle battle game! Choose your element and defeat the computer." />
+  <meta name="theme-color" content="#0a140f" />
+  <meta name="description" content="Snake • Water • Gun - A classic jungle battle game played against the computer" />
   <title>Jungle Battle: Snake • Water • Gun</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Raleway:wght@300;400;600;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600;700&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/style.css" />
   <script src="/assets/app.js" defer></script>
 </head>
 <body>
-  <!-- 🌿 Jungle ambient elements -->
   <div class="ambient-leaf ambient-leaf-1" aria-hidden="true"></div>
   <div class="ambient-leaf ambient-leaf-2" aria-hidden="true"></div>
   <div class="ambient-leaf ambient-leaf-3" aria-hidden="true"></div>
-  <div class="ambient-mist ambient-mist-1" aria-hidden="true"></div>
-  <div class="ambient-mist ambient-mist-2" aria-hidden="true"></div>
   
-  <main class="jungle-app-shell" role="main" aria-label="Jungle Battle Game Arena">
-    <!-- 🌺 Jungle Hero Section -->
-    <section class="jungle-hero" aria-label="Game introduction and welcome message">
-      <div class="jungle-herobanner">
-        <span class="jungle-herotag" role="status">🌿 THE ANCIENT GAME 🌿</span>
-        <h1 class="jungle-heroheading" id="game-title">Nature's<br><span class="jungle-highlight">Showdown</span></h1>
-        <p class="jungle-herocopy" id="game-description">Choose your element. Conquer the jungle. Prove your dominance in this ancient battle of survival! 🐍💧🔫</p>
+  <main class="app-shell" role="main">
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Game introduction">
+      <span class="hero-tag">🌿 ANCIENT JUNGLE BATTLE 🌿</span>
+      <h1 class="hero-title">Nature's<br><span class="highlight">Showdown</span></h1>
+      <p class="hero-copy">Choose your element. Conquer the jungle! 🐍💧🔫</p>
+    </section>
+
+    <!-- Scoreboard -->
+    <section class="scoreboard" aria-label="Current scores">
+      <div class="score-card player-score">
+        <div class="score-label">🏆 YOU</div>
+        <div class="score-value" id="player-score">0</div>
+        <div class="score-caption">WINS</div>
+      </div>
+      
+      <div class="score-divider">
+        <div class="versus-badge">VS</div>
+      </div>
+      
+      <div class="score-card computer-score">
+        <div class="score-label">🤖 CPU</div>
+        <div class="score-value" id="computer-score">0</div>
+        <div class="score-caption">WINS</div>
+      </div>
+      
+      <div class="draw-counter">
+        <span class="draw-icon">🤝</span>
+        <span class="draw-value" id="draw-score">0</span>
+        <span class="draw-label">DRAWS</span>
       </div>
     </section>
 
-    <!-- 📊 Jungle Scoreboard -->
-    <section class="jungle-scoreboard" aria-label="Current game scores and statistics">
-      <div class="score-container" role="group" aria-label="Scoreboard">
-        <div class="jungle-score-card player-score" role="status" aria-live="polite">
-          <div class="score-decoration" aria-hidden="true">
-            <span class="vine-decoration">🌿</span>
-          </div>
-          <div class="score-label">🏆 YOU</div>
-          <div class="score-value" id="player-score" role="text" aria-label="Player score">0</div>
-          <div class="score-caption">JUNGLE WINS</div>
+    <!-- Game Panel -->
+    <section class="game-panel" aria-label="Game controls">
+      <div class="panel-header">
+        <div>
+          <span class="panel-kicker">🌿 YOUR TURN 🌿</span>
+          <h2 class="panel-title">Make Your Choice</h2>
         </div>
+        <div class="round-pill">
+          <span class="round-icon">🌲</span>
+          <span class="round-text">Round <b id="round-number">01</b></span>
+        </div>
+      </div>
+
+      <!-- Choice Cards -->
+      <div class="choices" role="group">
+        <button class="choice-card" data-choice="snake" type="button">
+          <span class="choice-emoji">🐍</span>
+          <span class="choice-title">Snake</span>
+          <span class="choice-hint">S</span>
+        </button>
         
-        <div class="score-divider" role="separator" aria-orientation="vertical">
-          <div class="versus-vine" role="presentation">
-            <span class="versus-text">VS</span>
+        <button class="choice-card" data-choice="water" type="button">
+          <span class="choice-emoji">💧</span>
+          <span class="choice-title">Water</span>
+          <span class="choice-hint">W</span>
+        </button>
+        
+        <button class="choice-card" data-choice="gun" type="button">
+          <span class="choice-emoji">🔫</span>
+          <span class="choice-title">Gun</span>
+          <span class="choice-hint">G</span>
+        </button>
+      </div>
+
+      <!-- Result Display -->
+      <div class="result-area">
+        <div class="versus-display">
+          <div class="contestant">
+            <div class="contestant-icon" id="player-icon">❓</div>
+            <span class="contestant-label">YOU</span>
+            <span class="contestant-name" id="player-choice">Waiting</span>
+          </div>
+          <span class="versus-icon">⚔️</span>
+          <div class="contestant">
+            <div class="contestant-icon" id="computer-icon">❓</div>
+            <span class="contestant-label">CPU</span>
+            <span class="contestant-name" id="computer-choice">Waiting</span>
           </div>
         </div>
-        
-        <div class="jungle-score-card computer-score" role="status" aria-live="polite">
-          <div class="score-decoration" aria-hidden="true">
-            <span class="vine-decoration">🌿</span>
-          </div>
-          <div class="score-label">🤖 CPU</div>
-          <div class="score-value" id="computer-score" role="text" aria-label="Computer score">0</div>
-          <div class="score-caption">JUNGLE WINS</div>
+
+        <div class="result-message" id="result-message">
+          <span class="result-badge" id="result-tag">🌿 READY 🌿</span>
+          <h3 class="result-title" id="result-title">Choose your element</h3>
+          <p class="result-desc" id="result-description">Select Snake, Water, or Gun to begin</p>
+        </div>
+      </div>
+
+      <div class="panel-footer">
+        <span class="status-text" id="api-status">Backend: Online</span>
+        <button class="reset-btn" id="reset-button" type="button">
+          <span class="reset-icon">🔄</span>
+          <span class="reset-text">Reset Game</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- History Section -->
+    <section class="history-section" aria-label="Game history">
+      <div class="history-header">
+        <div>
+          <span class="panel-kicker">📜 BATTLE LOG 📜</span>
+          <h2 class="history-title">Recent Rounds</h2>
+        </div>
+        <div class="history-counter">
+          <span class="history-label">Total Battles:</span>
+          <span class="history-value" id="history-count">0</span>
         </div>
       </div>
       
-      <div class="draw-counter" role="status" aria-live="polite">
-        <div class="draw-icon" aria-hidden="true">🤝</div>
-        <span class="draw-value" id="draw-score" role="text" aria-label="Draw count">0</span>
-        <span class="draw-label">DRAWN</span>
+      <div class="history-list" id="history-list">
+        <div class="empty-history">Your battle history will appear here...</div>
       </div>
     </section>
-
-    <!-- 🎮 Jungle Game Panel -->
-    <section class="jungle-game-panel" aria-label="Game controls and gameplay area">
-      <div class="jungle-panel-header">
-        <div class="panel-heading-content">
-          <span class="jungle-kicker" role="status">🌿 YOUR TURN 🌿</span>
-          <h2 class="jungle-paneltitle" id="game-status">Survival Challenge</h2>
-        </div>
-        <div class="jungle-round-pill">
-          <span class="round-icon" aria-hidden="true">🌴</span>
-          <span class="round-text" role="status">ROUND <b id="round-number" aria-live="polite">01</b></span>
-        </div>
-      </div>
-
-      <!-- 🎯 Choice Cards -->
-      <div class="jungle-choices" role="group" aria-label="Choose your move">
-        <button class="jungle-choice-card" data-choice="snake" aria-label="Choose Snake - 🐍 Graceful predator that drinks water" aria-pressed="false" type="button">
-          <div class="choice-visual">
-            <span class="choice-emoji" aria-hidden="true">🐍</span>
-            <span class="choice-title">Snake</span>
-            <span class="choice-hint" aria-hidden="true">S</span>
-          </div>
-          <p class="choice-desc" aria-hidden="true">Graceful predator that drinks water</p>
-        </button>
-        
-        <button class="jungle-choice-card" data-choice="water" aria-label="Choose Water - 💧 Life-giving force that drowns the gun" aria-pressed="false" type="button">
-          <div class="choice-visual">
-            <span class="choice-emoji" aria-hidden="true">💧</span>
-            <span class="choice-title">Water</span>
-            <span class="choice-hint" aria-hidden="true">W</span>
-          </div>
-          <p class="choice-desc" aria-hidden="true">Life-giving force that drowns the gun</p>
-        </button>
-        
-        <button class="jungle-choice-card" data-choice="gun" aria-label="Choose Gun - 🔫 Shoots snake, fears the water" aria-pressed="false" type="button">
-          <div class="choice-visual">
-            <span class="choice-emoji" aria-hidden="true">🔫</span>
-            <span class="choice-title">Gun</span>
-            <span class="choice-hint" aria-hidden="true">G</span>
-          </div>
-          <p class="choice-desc" aria-hidden="true"> Shoots snake, fears the water</p>
-        </button>
-      </div>
-
-      <!-- 📢 Result Display -->
-      <div class="jungle-result-area" aria-label="Current round result and match status">
-        <div class="versus-display" role="group" aria-label="Current round contestants">
-          <div class="contestant" role="status" aria-live="polite">
-            <div class="contestant-icon" id="player-icon" role="img" aria-label="Player selection">❓</div>
-            <span class="contestant-label">YOU</span>
-            <span class="contestant-name" id="player-choice" role="text">Waiting</span>
-          </div>
-          <div class="versus-icon" aria-hidden="true">🌿⚔️🌿</div>
-          <div class="contestant" role="status" aria-live="polite">
-            <div class="contestant-icon" id="computer-icon" role="img" aria-label="Computer selection">❓</div>
-            <span class="contestant-label">JUNGLE</span>
-            <span class="contestant-name" id="computer-choice" role="text">Waiting</span>
-          </div>
-        </div>
-
-        <div class="jungle-result-message" id="result-message" role="status" aria-live="polite">
-          <span class="result-badge" id="result-tag" aria-label="Result status">🌿 READY IN THE JUNGLE 🌿</span>
-          <h3 class="result-title" id="result-title">Make your choice...</h3>
-          <p class="result-desc" id="result-description">Select an element to begin the jungle battle.</p>
-        </div>
-      </div>
-
-      <!-- 🎛️ Panel Footer -->
-      <div class="jungle-panel-footer">
-        <div class="forest-status">
-          <span class="status-led" aria-hidden="true"></span>
-          <span class="status-text" id="api-status" role="status">Python Forest Engine Online</span>
-        </div>
-        <button class="jungle-reset-btn" id="reset-button" type="button" aria-label="Reset game and scores">
-          <span class="reset-icon" aria-hidden="true">🌿</span>
-          <span class="reset-text">Reset Jungle</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- 📜 Jungle History -->
-    <section class="jungle-history-section" aria-label="Game history and past rounds">
-      <div class="jungle-history-header">
-        <div class="header-content">
-          <span class="jungle-kicker" role="status">🌿 BATTLE LOG 🌿</span>
-          <h2 class="jungle-historytitle">Recent Encounters</h2>
-        </div>
-        <div class="history-counter" role="status" aria-live="polite">
-          <span class="history-label">TOTAL BATTLES</span>
-          <span class="history-value" id="history-count" role="text">0</span>
-        </div>
-      </div>
-      <div class="jungle-history-list" id="history-list" role="list" aria-label="List of past game rounds">
-        <div class="empty-history" role="status">Your jungle battles will appear here...</div>
-      </div>
-    </section>
-
-    <!-- 🏆 Footer -->
-    <footer class="jungle-footer" role="contentinfo">
-      <div class="footer-left" role="text">
-        <span class="footer-label">BUILT WITH</span>
-        <span class="footer-elements"><span class="element" aria-hidden="true">🌿</span> HTML <span class="element" aria-hidden="true">🎨</span> CSS <span class="element" aria-hidden="true">⚡</span> JS <span class="element" aria-hidden="true">🐍</span> PYTHON</span>
-      </div>
-      <div class="footer-right" role="status">
-        <span class="footer-tagline">Wanna play one more round? 🌿</span>
-      </div>
-    </footer>
   </main>
 
-  <!-- 🍞 Toast Notification -->
-  <div class="jungle-toast" id="toast" role="alert" aria-live="assertive"></div>
+  <footer class="footer">
+    <div>
+      <span>Built with:</span>
+      <span class="tech-stack">HTML <span>+</span> CSS <span>+</span> JS <span>+</span> Python</span>
+    </div>
+    <div class="footer-tagline">Wanna play one more round? 🌿</div>
+  </footer>
+
+  <div class="toast" id="toast" role="alert"></div>
 </body>
 </html>
