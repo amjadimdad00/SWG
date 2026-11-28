@@ -1,12 +1,5 @@
 {
-  "version": 2,
-  "functions": {
-    "api/play.py": {
-      "runtime": "python3.12"
-    }
-  },
-  "routes": [
-    { "src": "/api/play", "dest": "/api/play.py" },
-    { "src": "/(.*)", "dest": "/$1" }
+  "rewrites": [
+    { "source": "/api/play", "destination": "/api/play.py" }
   ]
 }
