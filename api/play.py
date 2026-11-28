@@ -10,7 +10,7 @@ BEATS = {
 }
 LABELS = {"snake": "Snake", "water": "Water", "gun": "Gun"}
 
-
+# In-memory scores (reset on each invocation in serverless)
 def determine_result(player_choice, computer_choice):
     if player_choice == computer_choice:
         return "draw"
@@ -27,10 +27,10 @@ def make_explanation(result, player_choice, computer_choice):
     return f"{LABELS[computer_choice]} beats {LABELS[player_choice]}. Computer wins!"
 
 
-def handler(event, context):
+def handler(event, context=None):
     try:
         body = json.loads(event.get("body", "{}"))
-    except:
+    except (json.JSONDecodeError, AttributeError):
         return {
             "statusCode": 400,
             "headers": {"Content-Type": "application/json"},
@@ -44,7 +44,7 @@ def handler(event, context):
         return {
             "statusCode": 400,
             "headers": {"Content-Type": "application/json"},
-            "body": json.dumps({"error": "Invalid move"})
+            "body": json.dumps({"error": "Invalid move. Choose: snake, water, or gun."})
         }
 
     scores = {
@@ -83,12 +83,5 @@ def handler(event, context):
     }
 
 
-def get_handler(event, context):
-    return {
-        "statusCode": 200,
-        "headers": {"Content-Type": "application/json"},
-        "body": json.dumps({
-            "ok": True,
-            "service": "snake-water-gun-api",
-        }),
-    }
+def app(event, context=None):
+    return handler(event, context)
